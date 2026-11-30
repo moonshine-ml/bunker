@@ -46,8 +46,6 @@
   .opts{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.25rem;}
   .opts label{display:flex;align-items:center;gap:.4rem;font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:.1em;color:#ccc;cursor:pointer;}
   .opts input{accent-color:#7c3aed;width:auto;}
-  .privacy{display:flex;gap:.6rem;align-items:flex-start;text-align:left;margin-top:1.25rem;font-family:'Share Tech Mono',monospace;font-size:.6rem;letter-spacing:.05em;line-height:1.6;color:#777;cursor:pointer;}
-  .privacy input{accent-color:#7c3aed;margin-top:.2rem;flex:none;}
   .btn-submit{width:100%;background:#7c3aed;border:none;color:#fff;padding:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s;margin-top:1rem;}
   .btn-submit:hover{background:#6d28d9;}
   .btn-submit:active{transform:scale(.99);}
@@ -121,11 +119,6 @@
         </div>
       </div>
 
-      <label class="privacy">
-        <input type="checkbox" id="consent">
-        <span>Ich bin einverstanden, dass meine Angaben (Name, E-Mail, Zu-/Absage) ausschließlich zur Planung und Organisation dieser Party gespeichert und danach gelöscht werden.</span>
-      </label>
-
       <button type="submit" class="btn-submit" id="submitBtn">Feedback senden</button>
       <p class="msg" id="errMsg"></p>
     </form>
@@ -165,7 +158,6 @@ form.addEventListener('submit', async e => {
   const kommtEl = form.querySelector('input[name="kommt"]:checked');
   if(!name || !email || !kommtEl){showErr('Bitte Name, E-Mail und Zu-/Absage ausfüllen.');return;}
   if(!/^\S+@\S+\.\S+$/.test(email)){showErr('Bitte eine gültige E-Mail angeben.');return;}
-  if(!document.getElementById('consent').checked){showErr('Bitte dem Datenschutzhinweis zustimmen.');return;}
   if(form._gotcha.value){form.style.display='none';document.getElementById('successState').style.display='block';return;}
 
   const ja = kommtEl.value==='JA';
